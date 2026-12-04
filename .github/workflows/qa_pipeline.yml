@@ -18,7 +18,7 @@ jobs:
         run: python3 --version
 
       - name: 3. Verificar entorno Python
-        run: pip import unittest
+        run: pip install unittest
 
       - name: 4. Ejecutar suite de pruebas unitarias
         run: python3 -m unittest -v test_basico.py
