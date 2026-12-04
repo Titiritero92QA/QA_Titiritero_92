@@ -1,0 +1,21 @@
+name: Pipeline QA Automatizado
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  ejecutar-pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Clonar repositorio QA_Titiritero_92
+        uses: actions/checkout@v4
+
+      - name: 2. Verificar entorno Python
+        run: python3 --version
+
+      - name: 3. Ejecutar suite de pruebas unitarias
+        run: python3 -m unittest -v test_basico.py
